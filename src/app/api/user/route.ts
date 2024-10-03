@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       code: 500,
       error: true,
-      message: "Error creating user",
+      message: "Error creating user " + e,
     });
   } finally {
     await db.$disconnect();

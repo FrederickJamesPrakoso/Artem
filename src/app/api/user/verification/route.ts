@@ -77,7 +77,7 @@ async function editUser(userId: string, newUserData: any) {
       return NextResponse.json({
         code: 500,
         error: true,
-        message: "Error sending vertification email",
+        message: "Error sending vertification email " + e,
       });
     } finally {
       await prisma.$disconnect();
@@ -143,7 +143,7 @@ async function editUser(userId: string, newUserData: any) {
       return NextResponse.json({
         code: 500,
         error: true,
-        message: "Error verifying email",
+        message: "Error verifying email " + e,
       });
     } finally {
       await prisma.$disconnect();

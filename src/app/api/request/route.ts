@@ -187,7 +187,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       status: 500,
       error: true,
-      message: "Error processing request",
+      message: "Error processing request " + e,
     });
   } finally {
     await db.$disconnect();

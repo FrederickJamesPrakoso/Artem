@@ -138,7 +138,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       code: 500,
       error: true,
-      message: "Error creating product",
+      message: "Error creating product " + e,
     });
   } finally {
     await prisma.$disconnect();

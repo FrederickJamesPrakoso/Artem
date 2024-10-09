@@ -1,23 +1,18 @@
-const formData = require('form-data');
-const Mailgun = require('mailgun.js');
-const mailgun = new Mailgun(formData);
-const mg = mailgun.client({
-  username: process.env.MAILGUN_DOMAIN || "",
-  key: process.env.MAILGUN_API_KEY || "",
-});
-export async function sendEmail(to: string, subject: string, text: string) {
-  const data = {
-    from: "postmaster@" + process.env.MAILGUN_DOMAIN,
-    to,
-    subject,
-    text,
-  };
+import { Resend } from 'resend';
 
-  try {
-    const result = await mg.messages.create(process.env.MAILGUN_DOMAIN, data);
-    return result;
-  } catch (error) {
-    console.error('Error sending email:', error);
-    return { error: true, message: "Failed to send verification email" }; // Return error object
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+export async function sendEmail(to: string, subject: string, text: string) {
+  const { data, error } = await resend.emails.send({
+    from: 'onboarding@resend.dev',
+    to: to,
+    subject: subject,
+    html: text
+  });
+
+  if (error) {
+    return  { error: error, message: "Failed to send verification email" };
   }
-}
+
+ return data;
+};

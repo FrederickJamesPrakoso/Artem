@@ -73,6 +73,7 @@ export const generateTokenMidtrans = async (orderIds: string[]) => {
   });
 
   const data = await response.json();
+  console.log(data);
 
   if (response.status !== 201) {
     console.log("Failed to create transaction");

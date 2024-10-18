@@ -40,6 +40,7 @@ const History = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(true);
+  const [isOrder, setIsOrder] = useState(true);
 
   const fetchHistory = async () => {
     try {
@@ -69,11 +70,18 @@ const History = () => {
     return acc;
   }, {});
 
+  const handleOnClickOrder = () => {
+    setIsOrder(true)
+  }
+  const handleOnClickRequest = () => {
+    setIsOrder(false)
+  }
+
   return (
     <div className="bg-[#F5F5F5] min-h-screen flex flex-col items-center justify-center">
       <title>History Admin</title>
       <main className="flex-grow w-full py-10">
-        <div className="shadow-md overflow-hidden mx-auto p-5 px-4 md:px-32">
+        <div className="overflow-hidden mx-auto p-5 px-4 md:px-32">
           <div className={`fixed top-1/2 left-0 transform -translate-y-1/2 z-10 bg-[#0B3B49] p-4 flex flex-col space-y-4 ${isOpen ? 'w-32' : 'w-16'}`}>
             <div className="flex items-center justify-between">
               <button className="text-[#FFECD1] hover:text-white" onClick={() => setIsOpen(!isOpen)}>
@@ -101,8 +109,17 @@ const History = () => {
               </div>
             )}
           </div>
-          <h2 className="text-2xl font-bold text-[#0B3B49] mb-4 mt-8">Order</h2>
-          <div className="overflow-x-auto">
+          <div className='flex flex-row justify-center gap-8 text-2xl font-bold text-[#0B3B49] mb-4'>
+            <div className='flex flex-col items-center gap-1'>
+              <h2 onClick={handleOnClickOrder} className='cursor-pointer'>Order</h2>
+              <div className={`bg-[#0B3B49] h-1 transition-all ${isOrder ? "w-10" : "w-4"}`}></div>
+            </div>
+            <div className='flex flex-col items-center gap-1'>
+            <h2 onClick={handleOnClickRequest} className='cursor-pointer'>Request</h2>
+              <div className={`bg-[#0B3B49] h-1 transition-all ${isOrder ? "w-4" : "w-10"}`}></div>
+            </div>
+          </div>
+          <div className={`overflow-x-auto ${isOrder ? "" : "hidden"}`}>
             <table className="min-w-full leading-normal rounded-lg border-separate border-spacing-y-4">
               <thead className="rounded-lg">
                 <tr className="bg-[#0B3B49] text-[#FFECD1]">
@@ -135,8 +152,7 @@ const History = () => {
               </tbody>
             </table>
           </div>
-          <h2 className="text-2xl font-bold text-[#0B3B49] mb-4 mt-8">Request</h2>
-          <div className="overflow-x-auto">
+          <div className={`overflow-x-auto ${isOrder ? "hidden" : ""}`}>
             <table className="min-w-full leading-normal rounded-lg border-separate border-spacing-y-4">
               <thead className="rounded-lg">
                 <tr className="bg-[#0B3B49] text-[#FFECD1]">

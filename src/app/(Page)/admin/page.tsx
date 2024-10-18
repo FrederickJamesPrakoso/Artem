@@ -40,7 +40,7 @@ const History = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(true);
-  const [isOrder, setIsOrder] = useState(true);
+  const [openedTab, setOpenedTab] = useState("order");
 
   const fetchHistory = async () => {
     try {
@@ -71,10 +71,10 @@ const History = () => {
   }, {});
 
   const handleOnClickOrder = () => {
-    setIsOrder(true)
+    setOpenedTab("order")
   }
   const handleOnClickRequest = () => {
-    setIsOrder(false)
+    setOpenedTab("request")
   }
 
   return (
@@ -106,20 +106,23 @@ const History = () => {
                 <Link href="/admin/request">
                   <span className="text-[#FFECD1] text-l hover:text-white">Request</span>
                 </Link>
+                <Link href="/admin/product">
+                  <span className="text-[#FFECD1] text-l hover:text-white">Product</span>
+                </Link>
               </div>
             )}
           </div>
           <div className='flex flex-row justify-center gap-8 text-2xl font-bold text-[#0B3B49] mb-4'>
             <div className='flex flex-col items-center gap-1'>
               <h2 onClick={handleOnClickOrder} className='cursor-pointer'>Order</h2>
-              <div className={`bg-[#0B3B49] h-1 transition-all ${isOrder ? "w-10" : "w-4"}`}></div>
+              <div className={`bg-[#0B3B49] h-1 transition-all ${openedTab == "order" ? "w-10" : "w-4"}`}></div>
             </div>
             <div className='flex flex-col items-center gap-1'>
             <h2 onClick={handleOnClickRequest} className='cursor-pointer'>Request</h2>
-              <div className={`bg-[#0B3B49] h-1 transition-all ${isOrder ? "w-4" : "w-10"}`}></div>
+              <div className={`bg-[#0B3B49] h-1 transition-all ${openedTab == "request" ? "w-10" : "w-4"}`}></div>
             </div>
           </div>
-          <div className={`overflow-x-auto ${isOrder ? "" : "hidden"}`}>
+          <div className={`overflow-x-auto ${openedTab == "order" ? "" : "hidden"}`}>
             <table className="min-w-full leading-normal rounded-lg border-separate border-spacing-y-4">
               <thead className="rounded-lg">
                 <tr className="bg-[#0B3B49] text-[#FFECD1]">
@@ -152,7 +155,7 @@ const History = () => {
               </tbody>
             </table>
           </div>
-          <div className={`overflow-x-auto ${isOrder ? "hidden" : ""}`}>
+          <div className={`overflow-x-auto ${openedTab == "request" ? "" : "hidden"}`}>
             <table className="min-w-full leading-normal rounded-lg border-separate border-spacing-y-4">
               <thead className="rounded-lg">
                 <tr className="bg-[#0B3B49] text-[#FFECD1]">

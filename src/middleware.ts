@@ -8,8 +8,6 @@ export async function middleware(req: NextRequest) {
 
   const session = await getToken({ req });
 
-  console.log("Session:", session);
-
   const { pathname } = req.nextUrl;
   const isLoggedIn = !!session;
 
@@ -31,9 +29,7 @@ export async function middleware(req: NextRequest) {
 
   if (isAuthRoute) {
     console.log("Handling Auth Route");
-    if (isLoggedIn) {
-      return NextResponse.redirect(new URL(DEFAULT_LOGIN_REDIRECT, req.url));
-    }
+
     return NextResponse.next();
   }
 

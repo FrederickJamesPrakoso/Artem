@@ -33,11 +33,6 @@ export async function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  if (!isLoggedIn && !isPublicRoute) {
-    console.log("Handling Unauthorized Access");
-    return Response.redirect(new URL("/login", req.url));
-  }
-
   console.log("Allowing Access");
   return NextResponse.next();
 }

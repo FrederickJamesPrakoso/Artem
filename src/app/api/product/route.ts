@@ -50,8 +50,6 @@ async function getAllProducts(query: string = "", filter: string = "", sort: str
 export async function GET(request: NextRequest) {
   const session = await getServerSession(authOptions);
 
-  console.log(session);
-
   try {
     const url = new URL(request.url);
     const urlParams = url.searchParams;

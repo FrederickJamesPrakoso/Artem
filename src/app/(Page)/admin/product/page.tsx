@@ -101,7 +101,7 @@ const Order = () => {
         ...formData,
         [name]: parseInt(value),
       });
-    } else if (name == "color" || "size") {
+    } else if (name == "color" || name == "size") {
       const array = value.split(",");
       setFormData({
         ...formData,
@@ -458,7 +458,7 @@ const Order = () => {
                             className="block text-sm font-medium mb-1 text-[#0B3B49]"
                             htmlFor="color"
                           >
-                            Color (e.g. ["red", "green", "blue"])
+                            Color (e.g. "red, green, blue")
                           </label>
                           <input
                             className="w-full px-3 py-2 bg-[#0B3B49] text-[#FFECD1] border border-[#FFECD1] rounded"
@@ -474,7 +474,7 @@ const Order = () => {
                             className="block text-sm font-medium mb-1 text-[#0B3B49]"
                             htmlFor="size"
                           >
-                            Size (e.g. ["S", "M", "L", "XL"])
+                            Size (e.g. "S, M, L, XL")
                           </label>
                           <input
                             className="w-full px-3 py-2 bg-[#0B3B49] text-[#FFECD1] border border-[#FFECD1] rounded"
@@ -487,7 +487,7 @@ const Order = () => {
                         </div>
                       </div>
                       <button
-                        className="w-full bg-[#0B3B49] text-[#FFECD1] border-none py-2 px-4 text-lg cursor-pointer rounded mt-4"
+                        className="w-full bg-[#0B3B49] hover:bg-[#FFECD1] text-[#FFECD1] hover:text-[#0B3B49] border border-[#0B3B49] py-2 px-4 text-lg cursor-pointer rounded mt-4"
                         type="submit"
                         disabled={isLoading}
                       >
@@ -496,7 +496,7 @@ const Order = () => {
                     </form>
 
                     <button
-                      className={`w-full bg-[#490b0b] text-[#FFECD1] border-none py-2 px-4 text-lg cursor-pointer rounded mt-4 ${isFormOpen? "" : "hidden"}`}
+                      className={`w-full bg-[#490b0b] hover:bg-red-400 text-[#FFECD1] border-none py-2 px-4 text-lg cursor-pointer rounded mt-4 ${isFormOpen? "" : "hidden"}`}
                       onClick={handleOnToggleForm}
                     >
                       Cancel

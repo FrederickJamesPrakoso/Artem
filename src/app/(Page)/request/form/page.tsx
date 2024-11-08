@@ -76,7 +76,7 @@ export default function RequestFormPage() {
         }
         data.append('data', JSON.stringify(formDataCopy));
 
-        console.log('Form Data:', Object.fromEntries(data.entries()));
+        
 
         try {
             const response = await fetch('/api/request', {
@@ -86,11 +86,11 @@ export default function RequestFormPage() {
 
             if (response.ok) {
                 const result = await response.json();
-                console.log(result);
-                console.log(response);
+                
+                
 
                 if (result.code === 200) {
-                    console.log('Request berhasil dikirim');
+                    
                     setShowConfirmationPopup(true);
                 } else {
                     console.error('Error:', result.message);

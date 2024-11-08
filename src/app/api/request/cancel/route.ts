@@ -51,7 +51,7 @@ export async function PATCH(request: NextRequest) {
 
     return NextResponse.json({ status: 200, message: "Request canceled successfully" });
   } catch (error) {
-    console.log(error);
+    
     return NextResponse.json({ status: 500, message: "Internal server error" });
   }
 }

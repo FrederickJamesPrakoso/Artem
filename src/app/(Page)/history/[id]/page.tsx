@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import withSession from '@/app/components/WithSession';
 
 interface Order {
   id: string;
@@ -34,7 +35,7 @@ interface Request {
   design_admin: string[];
 }
 
-export default function HistoryDetailPage() {
+const HistoryDetailPage = () => {
   const { id } = useParams();
   const [orderDetail, setOrderDetail] = useState<Order | null>(null);
   const [requestDetail, setRequestDetail] = useState<Request | null>(null);
@@ -51,7 +52,7 @@ export default function HistoryDetailPage() {
         const data = await response.json();
         setOrderDetail(data.dataOrder);
         setRequestDetail(data.dataRequest);
-        console.log(data);
+        
       } catch (error: any) {
         setError(error.message);
       } finally {
@@ -196,3 +197,5 @@ export default function HistoryDetailPage() {
     </div>
   );
 }
+
+export default withSession(HistoryDetailPage);

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import withSession from '@/app/components/WithSession';
 
 interface Order {
   id: string;
@@ -46,7 +47,7 @@ const getStatusColor = (status: string) => {
   }
 };
 
-export default function HistoryPage() {
+const HistoryPage = () => {
   const [orderHistory, setOrderHistory] = useState<Order[]>([]);
   const [requestHistory, setRequestHistory] = useState<Request[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -62,8 +63,8 @@ export default function HistoryPage() {
         const data = await response.json();
         setOrderHistory(data.dataOrder);
         setRequestHistory(data.dataRequest);
-        console.log(data.dataOrder);
-        console.log(data.dataRequest);
+        
+        
 
       } catch (error: any) {
         setError(error.message);
@@ -227,3 +228,5 @@ export default function HistoryPage() {
     </div>
   );
 }
+
+export default withSession(HistoryPage)

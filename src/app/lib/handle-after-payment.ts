@@ -55,7 +55,7 @@ const updateTransactionDb = async (response: MidtransAfterPaymentProps, status: 
 
     return { status: 200, message: "Transaction completed" };
   } catch (error) {
-    console.log(error);
+    
     return { status: 500, message: "Failed to update transaction" };
   }
 };
@@ -64,8 +64,8 @@ const signatureKeyCompare = (signature_key: string, order_id: string, gross_amou
   const userSignatureKey = `${order_id}${status_code}${gross_amount}${process.env.SERVER_KEY}`;
 
   const hash = createHash("sha512").update(userSignatureKey).digest("hex");
-  console.log(hash);
-  console.log(signature_key);
+  
+  
 
   return hash === signature_key;
 };

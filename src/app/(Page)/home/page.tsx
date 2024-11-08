@@ -34,7 +34,7 @@ export default function HomePage() {
       try {
         const response = await fetch('/api/product');
         const data = await response.json();
-        console.log(data);
+        
 
         setProducts(data.data);
       } catch (error) {

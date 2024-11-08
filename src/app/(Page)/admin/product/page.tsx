@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import withSession from '@/app/components/WithSession';
 
 interface Product {
   id: string;
@@ -110,4 +111,4 @@ const Order = () => {
   );
 };
 
-export default Order;
+export default withSession(Order);

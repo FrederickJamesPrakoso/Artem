@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import withSession from '@/app/components/WithSession';
 
 interface Request {
   id: string;
@@ -103,4 +104,4 @@ const Requests = () => {
   );
 };
 
-export default Requests;
+export default withSession(Requests);

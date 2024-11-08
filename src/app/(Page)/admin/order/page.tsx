@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { capitalize } from '@/utils/capitalize';
+import withSession from '@/app/components/WithSession';
 
 interface Order {
   id: string;
@@ -39,7 +40,7 @@ const Order = () => {
     try {
       const response = await fetch('/api/admin/order');
       const data = await response.json();
-      console.log(data.data);
+      
 
       if (Array.isArray(data.data)) {
         setOrders(data.data);
@@ -194,4 +195,4 @@ const Order = () => {
   );
 };
 
-export default Order;
+export default withSession(Order);

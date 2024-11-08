@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import withSession from '@/app/components/WithSession';
 
 interface Request {
   id: string;
@@ -23,7 +24,7 @@ interface Request {
   size: string;
 }
 
-export default function RequestPage() {
+ const RequestPage = () => {
   const [requests, setRequests] = useState<Request[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -37,7 +38,7 @@ export default function RequestPage() {
         }
         const data = await response.json();
         setRequests(data.data);
-        console.log(data);
+        
 
       } catch (error: any) {
         setError(error.message);
@@ -136,3 +137,5 @@ export default function RequestPage() {
     </div>
   );
 }
+
+export default withSession(RequestPage);

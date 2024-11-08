@@ -36,7 +36,7 @@ export async function GET() {
 
     return NextResponse.json(responseData);
   } catch (error) {
-    console.log(error);
+    
 
     return NextResponse.json({
       status: 500,

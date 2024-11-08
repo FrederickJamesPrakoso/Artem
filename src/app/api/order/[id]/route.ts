@@ -47,7 +47,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 
     return NextResponse.json({ status: 201, message: "Update successfully" });
   } catch (error) {
-    console.log(error);
+    
     return NextResponse.json({ status: 500, message: "Failed to update" });
   } finally {
     prisma.$disconnect();
@@ -81,7 +81,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
 
     return NextResponse.json({ status: 200, message: "Data found", order });
   } catch (error) {
-    console.log(error);
+    
     return NextResponse.json({ status: 500, message: "Failed to load data" });
   } finally {
     prisma.$disconnect();
@@ -108,11 +108,11 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
       },
     });
 
-    console.log("Order deleted");
+    
 
     return NextResponse.json({ status: 201, message: "Deleted successfully" });
   } catch (error) {
-    console.log(error);
+    
     return NextResponse.json({ status: 500, message: "Failed to delete" });
   } finally {
     prisma.$disconnect();

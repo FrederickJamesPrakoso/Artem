@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { capitalize } from '@/utils/capitalize';
 import { TrashIcon } from '@heroicons/react/solid';
+import withSession from '@/app/components/WithSession';
 
 interface Order {
   id: string;
@@ -54,7 +55,7 @@ const CartPage = () => {
 
       (window as any).snap.pay(data.data.token, {
         onSuccess: (result: any) => {
-          console.log('success', result);
+          
         },
         onPending: (result: any) => {
           alert("Loading")
@@ -63,7 +64,7 @@ const CartPage = () => {
           console.error('error', result);
         },
         onClose: () => {
-          console.log('customer closed the popup without finishing the payment');
+          
         },
       });
     } catch (error) {
@@ -98,7 +99,7 @@ const CartPage = () => {
           method: 'DELETE',
         });
         const data = await response.json();
-        console.log(data);
+        
         if (data.status === 201) {
           await fetchOrders();
         } else {
@@ -208,4 +209,4 @@ const CartPage = () => {
   );
 };
 
-export default CartPage;
+export default withSession(CartPage);

@@ -32,7 +32,7 @@ export const authOptions: NextAuthOptions = {
           where: { email: credentials.email },
         });
 
-        console.log(existingUser);
+        
 
         if (!existingUser && !existingAdmin) {
           throw new Error("Email is not registered!");

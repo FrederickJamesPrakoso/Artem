@@ -94,7 +94,7 @@ export async function PUT(request: NextRequest, { params }: { params: { adminId:
 
   try {
     const requestBody = await request.json();
-    console.log(requestBody);
+    
 
     const updatedUser = await editAdmin(params.adminId, requestBody);
 

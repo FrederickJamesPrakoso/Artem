@@ -19,7 +19,7 @@ export async function GET(request: NextRequest, { params }: { params: { historyI
 
     return NextResponse.json({ code: 200, message: "Data found successfully", dataOrder, dataRequest });
   } catch (error) {
-    console.log(error);
+    
     return NextResponse.json({ code: 500, message: "Internal server error" });
   }
 }

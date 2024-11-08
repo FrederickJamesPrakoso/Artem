@@ -73,10 +73,10 @@ export const generateTokenMidtrans = async (orderIds: string[]) => {
   });
 
   const data = await response.json();
-  console.log(data);
+  
 
   if (response.status !== 201) {
-    console.log("Failed to create transaction");
+    
 
     return NextResponse.json({ status: 500, message: "Failed to create transaction!" });
   }
@@ -109,7 +109,7 @@ export const generateTokenMidtrans = async (orderIds: string[]) => {
       },
     });
   } catch (error) {
-    console.log(error);
+    
     return NextResponse.json({ status: 500, message: "Failed to save transaction!" });
   }
 

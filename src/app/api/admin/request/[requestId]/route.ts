@@ -27,7 +27,7 @@ export async function GET(request: NextRequest, { params }: { params: { requestI
 
     return NextResponse.json({ status: 200, message: "Data found", dataRequest });
   } catch (error) {
-    console.log(error);
+    
     return NextResponse.json({ status: 500, message: "Internal server error" });
   }
 }
@@ -75,7 +75,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { reques
 
     return NextResponse.json(requestData);
   } catch (error) {
-    console.log(error);
+    
     return NextResponse.json({ status: 500, message: "Internal server error" });
   }
 }

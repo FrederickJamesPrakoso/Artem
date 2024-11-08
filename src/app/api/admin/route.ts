@@ -10,7 +10,7 @@ async function createAdmin(adminData: any) {
         ...adminData,
       },
     });
-    console.log(`Admin created with ID: ${admin.id}`);
+    
   } catch (error) {
     console.error("Error creating user:", error);
   } finally {

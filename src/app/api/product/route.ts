@@ -50,7 +50,7 @@ async function getAllProducts(query: string = "", filter: string = "", sort: str
 export async function GET(request: NextRequest) {
   const session = await getServerSession(authOptions);
 
-  console.log(session);
+  
 
   try {
     const url = new URL(request.url);
@@ -99,8 +99,8 @@ async function createProduct(productData: any) {
     const product = await prisma.product.create({
       data: body,
     });
-    console.log(`Product created with ID: ${product.id}`);
-    console.log(product);
+    
+    
   } catch (error) {
     console.error("Error creating Product:", error);
   } finally {
@@ -117,7 +117,7 @@ export async function POST(request: NextRequest) {
     const missingFields = requiredFields.filter((field) => !requestBody.has(field));
 
     if (missingFields.length > 0) {
-      console.log(missingFields);
+      
 
       return NextResponse.json({
         code: 400, // Bad Request

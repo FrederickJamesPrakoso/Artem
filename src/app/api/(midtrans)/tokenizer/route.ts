@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
   const { orderIds } = await request.json();
-  console.log(orderIds);
+  
 
   try {
     const token = await generateTokenMidtrans(orderIds);
@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ status: 200, message: "Got the token!", data: token, orderId: data });
   } catch (error) {
-    console.log(error);
+    
 
     return NextResponse.json({ status: 500, message: "Something went wrong!" });
   }

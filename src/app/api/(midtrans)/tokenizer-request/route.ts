@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
   const { requestId, transactionId } = await request.json();
-  console.log(requestId);
+  
   const session = await getServerSession(authOptions);
 
   const isNotAuthorized = !session?.admin && !session?.user && !session?.token;
@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ status: token.status, message: token.message, data: token.data, orderId: data });
   } catch (error) {
-    console.log(error);
+    
     return NextResponse.json({ status: 500, message: "Something went wrong!" });
   }
 }

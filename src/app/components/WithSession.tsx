@@ -22,10 +22,8 @@ const withSession = <P extends object>(WrappedComponent: ComponentType<P>) => {
         // Redirect to login page if no session is found
         router.push('/login');
       }
-      if (session && pathname.startsWith('/admin')) {
-        if(session.user){
+      if (!session?.admin && pathname.startsWith('/admin')) {
           router.push('/home');
-        }
       }
     }, [session, status, router]);
 

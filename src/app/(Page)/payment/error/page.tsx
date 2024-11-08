@@ -1,3 +1,5 @@
+'use client';
+
 import withSession from '@/app/components/WithSession';
 import React from 'react';
 
@@ -20,4 +22,4 @@ const ErrorPagePayment = () => {
     );
 }
 
-export default ErrorPagePayment;
+export default withSession(ErrorPagePayment);

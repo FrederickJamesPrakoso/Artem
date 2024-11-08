@@ -37,12 +37,12 @@ export async function POST(request: NextRequest) {
         size: size,
       },
     });
-    console.log("Hello baby");
+    
 
     return NextResponse.json({ code: 201, message: "success" });
   } catch (err) {
-    console.log("Hello babi");
-    console.log(err);
+    
+    
 
     return NextResponse.json({ code: 501, message: "Failed create data" });
   } finally {

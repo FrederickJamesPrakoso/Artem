@@ -33,7 +33,7 @@ export const updateRequestUser = async (body: RequestBodyAdmin, files: File[], r
 
     return { status: 201, message: "Request updated successfully" };
   } catch (error) {
-    console.log(error);
+    
     return { status: 500, message: "Internal server error" };
   }
 };

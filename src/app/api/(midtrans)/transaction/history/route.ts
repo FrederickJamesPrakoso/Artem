@@ -75,7 +75,7 @@ export async function GET() {
 
     return NextResponse.json({ status: 200, message: "Data found", dataOrder, dataRequest });
   } catch (error) {
-    console.log(error);
+    
 
     return NextResponse.json({ status: 500, message: "Something went wrong!" });
   }

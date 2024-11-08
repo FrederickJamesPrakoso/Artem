@@ -86,7 +86,7 @@ const ProductDetail = () => {
         }),
       });
       const data = await response.json();
-      console.log(data);
+      
       setShowPopup(true);
     } catch (err) {
       console.error('Error adding product to cart:', err);

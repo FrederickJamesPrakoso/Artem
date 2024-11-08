@@ -55,7 +55,7 @@ async function createUser(userData: any) {
         ...userData,
       },
     });
-    console.log(`User created with ID: ${user.id}`);
+    
   } catch (error) {
     console.error("Error creating user:", error);
   } finally {
@@ -89,10 +89,10 @@ export async function POST(request: NextRequest) {
 
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(requestBody.password, saltRounds);
-    console.log(requestBody.email);
+    
 
     const existingUser = await getUserByEmail(requestBody.email);
-    console.log(existingUser);
+    
 
     if (existingUser) {
       return NextResponse.json({ code: 401, message: "Email has already taken" });

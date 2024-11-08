@@ -5,6 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import Popup from '@/app/components/Popup';
 import Link from 'next/link';
 import { convertToWIB } from '@/utils/convertToWIB';
+import withSession from '@/app/components/WithSession';
 
 interface Request {
     id: string;
@@ -86,11 +87,11 @@ const RequestDetail = () => {
                     body: formData,
                 });
 
-                console.log(response)
-                console.log(status)
+                
+                
                 if (response.ok) {
                     const updatedRequest = await response.json();
-                    console.log(updatedRequest)
+                    
                     if (updatedRequest.status === 201) {
                         setPopupMessage('Request Berhasil di update')
                         setPopupOnClick(() => () => router.push('/admin/request'));
@@ -296,4 +297,4 @@ const RequestDetail = () => {
     );
 };
 
-export default RequestDetail;
+export default withSession(RequestDetail);

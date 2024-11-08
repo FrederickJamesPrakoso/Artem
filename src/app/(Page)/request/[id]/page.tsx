@@ -55,7 +55,7 @@ export default function RequestDetailPage() {
                 const result = await response.json();
                 setTransactionId(result.data.transactionId)
                 setFormData(result.data);
-                console.log(result.data);
+                
             } else {
                 const errorResult = await response.json();
                 setError(errorResult.message);
@@ -79,10 +79,10 @@ export default function RequestDetailPage() {
             });
 
             const data = await response.json();
-            console.log(data);
+            
             (window as any).snap.pay(data.data.token, {
                 onSuccess: (result: any) => {
-                    console.log('success', result);
+                    
                 },
                 onPending: (result: any) => {
                     alert("Loading");
@@ -91,7 +91,7 @@ export default function RequestDetailPage() {
                     console.error('error', result);
                 },
                 onClose: () => {
-                    console.log('customer closed the popup without finishing the payment');
+                    
                 },
             });
         } catch (error) {

@@ -1,3 +1,5 @@
+import withSession from "@/app/components/WithSession";
+
 const UnFinishPagePayment = () => {
     const whatsappLink = `https://wa.me/${'+6281326021382'}`
     return (

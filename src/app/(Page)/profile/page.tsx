@@ -6,6 +6,7 @@ import { useToast } from "@/components/ui/use-toast"
 import Link from 'next/link';
 import { signOut, useSession } from 'next-auth/react';
 import Popup from '@/app/components/Popup';
+import withSession from '@/app/components/WithSession';
 
 const ProfilePage = () => {
   const router = useRouter();
@@ -77,7 +78,7 @@ const ProfilePage = () => {
 
     if (response.ok) {
       const responseData = await response.json();
-      console.log(responseData);
+      
 
       if (responseData.code === 200) {
         router.refresh()
@@ -315,4 +316,4 @@ const ProfilePage = () => {
   );
 };
 
-export default ProfilePage;
+export default withSession(ProfilePage);

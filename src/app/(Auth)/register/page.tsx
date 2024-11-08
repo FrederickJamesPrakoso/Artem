@@ -38,7 +38,7 @@ export default function Register() {
         router.push('/login');
       }
       else {
-        console.log(responseData.message)
+        
         setShowError(responseData.message)
         return;
       }

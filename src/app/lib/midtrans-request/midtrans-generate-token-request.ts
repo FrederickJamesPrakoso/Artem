@@ -29,7 +29,7 @@ export const generateTokenMidtransRequest = async (requestId: string, transactio
   });
 
   const total_price = request?.total_price;
-  console.log(total_price);
+  
 
   if (!total_price) {
     return { status: 400, message: "Total price is not calculated" };
@@ -80,7 +80,7 @@ export const generateTokenMidtransRequest = async (requestId: string, transactio
   const data = await response.json();
 
   if (response.status !== 201) {
-    console.log("Failed to create transaction");
+    
 
     return { status: 500, message: "Failed to create transaction!" };
   }
@@ -118,7 +118,7 @@ export const generateTokenMidtransRequest = async (requestId: string, transactio
 
     return { status: 200, message: "Token successfully generated", data: data };
   } catch (error) {
-    console.log(error);
+    
     return { status: 500, message: "Failed to save transaction!" };
   }
 };

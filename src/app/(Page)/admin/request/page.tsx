@@ -64,6 +64,9 @@ const Requests = () => {
                 <Link href="/admin/request">
                   <span className="text-[#FFECD1] text-l hover:text-white">Request</span>
                 </Link>
+                <Link href="/admin/product">
+                  <span className="text-[#FFECD1] text-l hover:text-white">Product</span>
+                </Link>
               </div>
             )}
           </div>

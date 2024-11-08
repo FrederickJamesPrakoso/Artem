@@ -1,5 +1,3 @@
-'use client';
-
 import withSession from '@/app/components/WithSession';
 import React from 'react';
 
@@ -18,4 +16,4 @@ const SuccessPagePayment = () => {
     );
 }
 
-export default withSession(SuccessPagePayment);
+export default SuccessPagePayment;

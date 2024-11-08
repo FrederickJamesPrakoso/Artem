@@ -1,5 +1,3 @@
-'use client';
-
 import withSession from "@/app/components/WithSession";
 
 const UnFinishPagePayment = () => {
@@ -21,4 +19,4 @@ const UnFinishPagePayment = () => {
     );
 }
 
-export default withSession(UnFinishPagePayment);
+export default UnFinishPagePayment;

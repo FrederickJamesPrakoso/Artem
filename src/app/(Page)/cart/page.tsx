@@ -74,7 +74,7 @@ const CartPage = () => {
 
   const fetchOrders = async () => {
     try {
-      const response = await fetch('/api/order/all-order');
+      const response = await fetch('/api/order/getpending');
       const data = await response.json();
       if (Array.isArray(data.data)) {
         setOrders(data.data);

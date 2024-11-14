@@ -108,7 +108,6 @@ export async function PUT(request: NextRequest, { params }: { params: { productI
         message: "Product edited successfully",
       });
     } else {
-      // Handle case where user wasn't found during update
       return NextResponse.json({
         code: 404,
         error: true,
@@ -116,7 +115,7 @@ export async function PUT(request: NextRequest, { params }: { params: { productI
       });
     }
   } catch (error) {
-    console.error("Error updating user:", error);
+    console.error("Error updating product:", error);
     return NextResponse.json({
       code: 500,
       error: true,

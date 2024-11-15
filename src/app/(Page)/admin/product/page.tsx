@@ -4,6 +4,7 @@ import React, { useState, useEffect, Fragment } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Popup from "@/app/components/Popup";
+import withSession from '@/app/components/WithSession';
 
 interface Product {
   id: string;

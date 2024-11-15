@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { capitalize } from '@/utils/capitalize';
 import withSession from '@/app/components/WithSession';
+import { Chart } from 'react-google-charts';
 
 interface Order {
   id: string;
@@ -29,11 +30,7 @@ const Order = () => {
   const [selectedUserName, setSelectedUserName] = useState<string | null>(null);
 
   const toggleDropdown = (userName: string) => {
-    if (selectedUserName === userName) {
-      setSelectedUserName(null);
-    } else {
-      setSelectedUserName(userName);
-    }
+    setSelectedUserName(selectedUserName === userName ? null : userName);
   };
 
   const fetchOrders = async () => {
@@ -41,7 +38,6 @@ const Order = () => {
       const response = await fetch('/api/admin/order');
       const data = await response.json();
       
-
       if (Array.isArray(data.data)) {
         setOrders(data.data);
       } else {
@@ -56,6 +52,27 @@ const Order = () => {
     fetchOrders();
   }, []);
 
+  const orderStatusCounts = orders.reduce((acc: { [key: string]: number }, order: Order) => {
+    acc[order.status] = (acc[order.status] || 0) + 1;
+    return acc;
+  }, {});
+
+  const chartData = [
+    ['Status', 'Count'],
+    ...Object.entries(orderStatusCounts).map(([status, count]) => [capitalize(status), count]),
+  ];
+
+  const chartOptions = {
+    title: 'Order Status Distribution',
+    is3D: true,
+    backgroundColor: '#F5F5F5',
+    slices: {
+      0: { color: '#4CAF50' },
+      1: { color: '#FFC107' },
+      2: { color: '#F44336' },
+    },
+  };
+
   const groupedOrders = orders.reduce((acc: { [key: string]: Order[] }, order: Order) => {
     if (!acc[order.user.name]) {
       acc[order.user.name] = [];
@@ -68,6 +85,19 @@ const Order = () => {
     <div className="bg-[#F5F5F5] min-h-screen flex flex-col items-center justify-center">
       <title>Order Admin</title>
       <main className="flex-grow w-full py-10 px-2 md:px-10 lg:px-32">
+        <div className="shadow-md overflow-hidden mx-auto p-5">
+          {/* Sidebar and table code goes here */}
+          <Chart
+            chartType="PieChart"
+            width="100%"
+            height="400px"
+            data={chartData}
+            options={chartOptions}
+          />
+          <table className="min-w-full leading-normal rounded-lg border-separate border-spacing-y-4">
+            {/* Table head and body code goes here */}
+          </table>
+        </div>
         <div className="shadow-md overflow-hidden mx-auto p-5">
           <div className={`fixed top-1/2 left-0 transform -translate-y-1/2 z-10 bg-[#0B3B49] p-4 flex flex-col space-y-4 ${isOpen ? 'w-32' : 'w-16'}`}>
             <div className="flex items-center justify-between">

@@ -158,7 +158,7 @@ const Order = () => {
     }
     data.append("data", JSON.stringify(formDataCopy));
 
-    console.log("Form Data:", Object.fromEntries(data.entries()));
+    
     
     try {
       const response = await fetch("/api/product", {
@@ -168,8 +168,8 @@ const Order = () => {
 
       if (response.ok) {
         const result = await response.json();
-        console.log(result);
-        console.log(response);
+        
+        
         setIsFormOpen(false);
       } else {
         const errorResult = await response.json();
@@ -203,7 +203,7 @@ const Order = () => {
     }
     data.append("data", JSON.stringify(formDataCopy));
 
-    console.log("Form Data:", Object.fromEntries(data.entries()));
+    
 
     try {
       const response = await fetch("/api/product/" + id, {
@@ -213,8 +213,8 @@ const Order = () => {
 
       if (response.ok) {
         const result = await response.json();
-        console.log(result);
-        console.log(response);
+        
+        
         setIsFormOpen(false);
       } else {
         const errorResult = await response.json();
@@ -563,7 +563,7 @@ const Order = () => {
                                 className="block text-sm font-medium mb-1 text-[#0B3B49]"
                                 htmlFor="color"
                               >
-                                Color (e.g. "red, green, blue")
+                                Color (e.g. &quot;red, green, blue&quot;)
                               </label>
                               <input
                                 className="w-full px-3 py-2 bg-[#0B3B49] text-[#FFECD1] border border-[#FFECD1] rounded"
@@ -579,7 +579,7 @@ const Order = () => {
                                 className="block text-sm font-medium mb-1 text-[#0B3B49]"
                                 htmlFor="size"
                               >
-                                Size (e.g. "S, M, L, XL")
+                                Size (e.g. &quot;S, M, L, XL&quot;)
                               </label>
                               <input
                                 className="w-full px-3 py-2 bg-[#0B3B49] text-[#FFECD1] border border-[#FFECD1] rounded"
@@ -795,7 +795,7 @@ const Order = () => {
                             className="block text-sm font-medium mb-1 text-[#0B3B49]"
                             htmlFor="color"
                           >
-                            Color (e.g. "red, green, blue")
+                            Color (e.g. &quot;red, green, blue&quot;)
                           </label>
                           <input
                             className="w-full px-3 py-2 bg-[#0B3B49] text-[#FFECD1] border border-[#FFECD1] rounded"
@@ -811,7 +811,7 @@ const Order = () => {
                             className="block text-sm font-medium mb-1 text-[#0B3B49]"
                             htmlFor="size"
                           >
-                            Size (e.g. "S, M, L, XL")
+                            Size (e.g. &quot;S, M, L, XL&quot;)
                           </label>
                           <input
                             className="w-full px-3 py-2 bg-[#0B3B49] text-[#FFECD1] border border-[#FFECD1] rounded"

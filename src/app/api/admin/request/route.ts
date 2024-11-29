@@ -1,68 +1,43 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
-import { storage } from "@/app/lib/firebase";
-import { db } from "@/app/lib/db";
+import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/lib/auth";
 import { noAuthorizeResponse } from "@/utils/noAuthorizeMessage";
-import { Prisma, Status } from "@prisma/client";
-
-async function getAllRequests() {
-  const statusShow: Status[] = ["ACCEPTED", "PENDING", "PAYMENT_PENDING"].map((status) => status as Status);
-  try {
-    const requests = await db.request.findMany({
-      where: {
-        status: {
-          in: statusShow,
-        },
-      },
-    });
-    return requests;
-  } catch (error) {
-    // Check for Prisma specific errors
-    if (error instanceof Prisma.PrismaClientKnownRequestError) {
-      console.error("Prisma error fetching requests:", error.code, error.message);
-      return NextResponse.json({
-        code: 500,
-        error: true,
-        message: `Error fetching requests: ${error.code}`, // Use Prisma error code
-      });
-    } else {
-      console.error("Unknown error fetching requests:", error);
-      return NextResponse.json({
-        code: 500,
-        error: true,
-        message: "Error fetching requests",
-      });
-    }
-  } finally {
-    await db.$disconnect();
-  }
-}
+import { db } from "@/app/lib/db";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
 
-  const isNotAuthorized = !session?.admin && !session?.user && !session?.token;
+  const isNotAuthorized = !session?.admin && !session?.token;
 
   if (isNotAuthorized) return NextResponse.json(noAuthorizeResponse);
 
   try {
-    const requests = await getAllRequests();
-    return NextResponse.json({
-      data: requests,
-      code: 200,
-      error: false,
-      message: "Success",
+    const dataRequests = await db.request.findMany({
+      include: {
+        user: {
+          select: {
+            name: true,
+            email: true,
+          },
+        },
+      },
     });
+
+    const responseData = {
+      status: 200,
+      message: "Data found yes",
+      data: dataRequests,
+    };
+
+    return NextResponse.json(responseData);
   } catch (error) {
-    console.error(error);
+    
+
     return NextResponse.json({
-      code: 500,
-      error: true,
-      message: "Error fetching requests",
+      status: 500,
+      message: "Failed to load data",
     });
   } finally {
-    await db.$disconnect();
+    db.$disconnect();
   }
 }

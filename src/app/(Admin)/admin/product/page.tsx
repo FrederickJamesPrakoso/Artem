@@ -278,7 +278,7 @@ const Order = () => {
         <div className="shadow-md overflow-hidden mx-auto p-5">
           <AdminSidebar/>
           <div className={`overflow-x-auto`}>
-            <table className="min-w-full leading-normal rounded-lg border-separate border-spacing-y-4">
+            <table className="min-w-full leading-normal rounded-lg border-separate border-spacing-y-4 overflow-x-scroll">
               <thead className="rounded-lg">
                 <tr className="bg-[#0B3B49] text-[#FFECD1]">
                   <th className="px-2 md:px-5 py-5 text-center text-lg font-semibold rounded-l-lg">

@@ -4,7 +4,7 @@ import React, { useState, useEffect, Fragment } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Popup from "@/app/components/Popup";
-import withSession from '@/app/components/WithSession';
+import AdminSidebar from "@/app/components/SideBar";
 
 interface Product {
   id: string;
@@ -21,7 +21,7 @@ interface Product {
   size: string;
 }
 
-const Order = () => {
+const Products = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [isOpen, setIsOpen] = useState(true);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -277,6 +277,7 @@ const Order = () => {
       <title>Product Admin</title>
       <main className="flex-grow w-full py-10 px-2 md:px-10 lg:px-32">
         <div className="shadow-md overflow-hidden mx-auto p-5">
+          <AdminSidebar/>
           <div
             className={`fixed top-1/2 left-0 transform -translate-y-1/2 z-10 bg-[#0B3B49] p-4 flex flex-col space-y-4 ${
               isOpen ? "w-32" : "w-16"
@@ -860,4 +861,4 @@ const Order = () => {
   );
 };
 
-export default withSession(Order);
+export default Products;

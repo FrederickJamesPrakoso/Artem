@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import withSession from '@/app/components/WithSession';
+import AdminSidebar from '@/app/components/SideBar';
+import { Chart } from 'react-google-charts';
 
 interface Request {
   id: string;
@@ -32,15 +33,58 @@ const Requests = () => {
     }
   };
 
+  // Calculate status distribution for pie chart
+  const calculateStatusDistribution = () => {
+    const statusCounts = requests.reduce((acc, request) => {
+      acc[request.status] = (acc[request.status] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+
+    return [
+      ['Status', 'Count'],
+      ...Object.entries(statusCounts).map(([status, count]) => [status, count])
+    ];
+  };
+
   useEffect(() => {
     fetchRequests();
   }, []);
+
+  const statusData = calculateStatusDistribution();
 
   return (
     <div className="bg-[#F5F5F5] min-h-screen flex flex-col items-center justify-center">
       <title>Request Admin</title>
       <main className="flex-grow w-full py-10">
         <div className="shadow-md overflow-hidden mx-auto p-5 px-4 md:px-32">
+          <AdminSidebar/>
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-center mb-4">Request Status Distribution</h2>
+            <Chart
+              chartType="PieChart"
+              width="100%"
+              height="400px"
+              data={statusData}
+              options={{
+                title: 'Request Status Distribution',
+                is3D: true,
+                pieSliceText: 'label',
+                slices: {
+                  0: { color: '#0B3B49' },
+                  1: { color: '#FFECD1' },
+                  2: { color: '#4682B4' }
+                },
+                legend: {
+                  position: 'bottom',
+                  alignment: 'center'
+                },
+                chartArea: {
+                  width: '100%',
+                  height: '80%'
+                }
+              }}
+            />
+          </div>
           <div className={`fixed top-1/2 left-0 transform -translate-y-1/2 z-10 bg-[#0B3B49] p-4 flex flex-col space-y-4 ${isOpen ? 'w-32' : 'w-16'}`}>
             <div className="flex items-center justify-between">
               <button className="text-[#FFECD1] hover:text-white" onClick={() => setIsOpen(!isOpen)}>
@@ -104,4 +148,4 @@ const Requests = () => {
   );
 };
 
-export default withSession(Requests);
+export default Requests;

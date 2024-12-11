@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { capitalize } from '@/utils/capitalize';
-import withSession from '@/app/components/WithSession';
+import AdminSidebar from '@/app/components/SideBar';
 import { Chart } from 'react-google-charts';
 
 interface Order {
@@ -24,7 +24,7 @@ interface Order {
   status: string;
 }
 
-const Order = () => {
+const Orders = () => {
   const [orders, setOrders] = useState<Order[]>([]);
   const [isOpen, setIsOpen] = useState(true);
   const [selectedUserName, setSelectedUserName] = useState<string | null>(null);
@@ -86,6 +86,7 @@ const Order = () => {
       <title>Order Admin</title>
       <main className="flex-grow w-full py-10 px-2 md:px-10 lg:px-32">
         <div className="shadow-md overflow-hidden mx-auto p-5">
+          <AdminSidebar/>
           {/* Sidebar and table code goes here */}
           <Chart
             chartType="PieChart"
@@ -225,4 +226,4 @@ const Order = () => {
   );
 };
 
-export default withSession(Order);
+export default Orders;

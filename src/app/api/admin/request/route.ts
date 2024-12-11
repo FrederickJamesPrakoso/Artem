@@ -13,16 +13,11 @@ export async function GET() {
 
   try {
     const dataRequests = await db.request.findMany({
-      where: {
-        status: "PENDING",
-      },
       include: {
         user: {
           select: {
             name: true,
             email: true,
-            phoneNumber: true,
-            address: true,
           },
         },
       },

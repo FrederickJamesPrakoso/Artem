@@ -3,6 +3,9 @@ import bcrypt from "bcrypt";
 import { db } from "@/app/lib/prisma";
 import { getUserByEmail } from "@/app/features/user";
 import { RegisterSchema } from "@/app/form_schema";
+import { PrismaClient, Prisma } from "@prisma/client";
+import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
+import { storage } from "@/app/lib/firebase";
 
 async function getAllUsers() {
   // Corrected function name (plural)
@@ -55,11 +58,61 @@ async function createUser(userData: any) {
         ...userData,
       },
     });
-    
+
   } catch (error) {
     console.error("Error creating user:", error);
   } finally {
     await db.$disconnect();
+  }
+}
+
+const prisma = new PrismaClient();
+
+export async function PUT(req: NextRequest, { params }: { params: { userId: string } }) {
+  if (!params.userId) {
+    return NextResponse.json({
+      code: 400,
+      error: true,
+      message: "Missing user ID in the request URL",
+    });
+  }
+  const reqBody = await req.formData();
+  const requestBody = (await reqBody.get("data"))?.toString();
+  const file = await reqBody.get("image");
+  if (!file || !(file instanceof File)) {
+    return NextResponse.json({ status: 400, message: "Invalid file" });
+  }
+
+  try {
+    if (requestBody != null) {
+      const body = JSON.parse(requestBody);
+      const fileName = `profile_pictures/${Date.now()}_${file.name}`;
+      const urlRef = ref(storage, fileName);
+      const uploadFile = await uploadBytes(urlRef, file);
+      const urlUser = await getDownloadURL(uploadFile.ref);
+      const userId = await (params.userId);
+
+      body.image = urlUser;
+
+      await prisma.user.update({
+        where: { id: userId },
+        data: body,
+      });
+
+      return NextResponse.json({
+        code: 200,
+        error: false,
+        message: "Profile picture updated successfully",
+        data: body,
+      });
+    }
+  } catch (error) {
+    console.error("Error uploading profile picture:", error);
+    return NextResponse.json({
+      code: 500,
+      error: true,
+      message: "Error fetching users",
+    });
   }
 }
 
@@ -89,10 +142,10 @@ export async function POST(request: NextRequest) {
 
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(requestBody.password, saltRounds);
-    
+
 
     const existingUser = await getUserByEmail(requestBody.email);
-    
+
 
     if (existingUser) {
       return NextResponse.json({ code: 401, message: "Email has already taken" });

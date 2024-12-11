@@ -13,13 +13,19 @@ const ProfilePage = () => {
   const { toast } = useToast();
   const { data: session } = useSession()
   const userId = session?.user.id
+  const [formData, setFormData] = useState({
+    image: null,
+  });
   const [user, setUser] = useState<User | null>(null)
   const [name, setName] = useState("")
   const [address, setAddress] = useState("")
   const [phoneNumber, setPhoneNumber] = useState("")
   const [email, setEmail] = useState("")
+  const [profilePicture, setProfilePicture] = useState("/default-profile.png");
+  const [error, setError] = useState<string | null>(null);
   const [showPopup, setShowPopup] = useState(false);
   const [popupMessage, setPopupMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (userId) {
@@ -40,6 +46,7 @@ const ProfilePage = () => {
             setEmail(data.data.email);
             setAddress(data.data.address);
             setPhoneNumber(data.data.phoneNumber);
+            setProfilePicture(data.data.image);
           } else {
             const text = await profileResponse.text();
             console.error("Unexpected response format:", text);
@@ -59,26 +66,29 @@ const ProfilePage = () => {
 
   const handleSaveProfile = async (e: any) => {
     e.preventDefault()
+    const data = new FormData();
+    const formDataCopy = { ...formData };
+
+    if (formData.image) {
+      data.append("image", formData.image);
+      formDataCopy.image = null;
+    } else {
+      setError("Image upload needed");
+      setIsLoading(false);
+      return
+    }
+    data.append("data", JSON.stringify(formDataCopy));
 
     const response = await fetch(
       `/api/user/${userId}`,
       {
         method: "PUT",
-        headers: {
-          "Content-type": "application/json"
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          address,
-          phoneNumber
-        }),
-      }
-    );
+        body: data, 
+        });
 
     if (response.ok) {
       const responseData = await response.json();
-      
+
 
       if (responseData.code === 200) {
         router.refresh()
@@ -103,6 +113,28 @@ const ProfilePage = () => {
 
   const handleClosePopup = () => {
     setShowPopup(false);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    const files = (e.target as HTMLInputElement).files;
+    if (files && files.length > 0) {
+      const file = files[0];
+      const validExtensions = ['image/jpeg', 'image/png', 'image/jpg'];
+      if (!validExtensions.includes(file.type)) {
+        setError('Harap upload gambar dengan ekstensi jpeg,png,jpg');
+        return;
+      }
+      setFormData({
+        ...formData,
+        [name]: file
+      });
+    } else {
+      setFormData({
+        ...formData,
+        [name]: value
+      });
+    }
   };
 
   const handleSignOut = async () => {
@@ -169,6 +201,15 @@ const ProfilePage = () => {
       <main className="flex-grow flex flex-col items-center justify-center">
         <form className="bg-white p-8 rounded-lg shadow-md w-full max-w-md" onSubmit={handleSaveProfile}>
           <div className="mb-4">
+            <div className="flex flex-col items-center mb-4">
+              <img
+                src={profilePicture || "/default-profile.png"}
+                alt="Profile Picture"
+                className="rounded-full w-32 h-32 object-cover"
+              />
+              <label className="block text-sm font-medium mb-1 text-blue-500" htmlFor="image">Change Picture</label>
+              <input className="w-full px-3 py-2 bg-[#0B3B49] text-[#FFECD1] border border-[#FFECD1] rounded" type="file" id="image" name="image" onChange={handleChange} />
+            </div>
             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="name">
               Nama
             </label>
@@ -295,6 +336,7 @@ const ProfilePage = () => {
                 :
                 null
             }
+
             <button
               className="bg-[#e45a5a] hover:bg-[#be3545] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
               type="button"

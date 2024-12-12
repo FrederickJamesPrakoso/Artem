@@ -40,7 +40,6 @@ const History = () => {
   const [requests, setRequests] = useState<Request[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isOpen, setIsOpen] = useState(true);
   const [openedTab, setOpenedTab] = useState("order");
 
   const fetchHistory = async () => {
@@ -63,6 +62,14 @@ const History = () => {
     fetchHistory();
   }, []);
 
+  const groupedOrders = orders.reduce((acc: { [key: string]: Order[] }, order: Order) => {
+    if (!acc[order.user.name]) {
+      acc[order.user.name] = [];
+    }
+    acc[order.user.name].push(order);
+    return acc;
+  }, {});
+
   const handleOnClickOrder = () => {
     setOpenedTab("order")
   }
@@ -70,65 +77,76 @@ const History = () => {
     setOpenedTab("request")
   }
 
-  const renderCards = (data: any[], type: string) => {
-    return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {data.map((item, index) => (
-          <div
-            key={index}
-            className="bg-white shadow-md rounded-lg p-4 flex flex-col justify-between"
-          >
-            {type === "order" && (
-              <>
-                <img
-                  src={item.products.image}
-                  alt={item.products.name}
-                  className="h-32 w-full object-cover rounded-md mb-4"
-                />
-                <h3 className="text-lg font-semibold">
-                  {item.products.name}
-                </h3>
-                <p className="text-gray-600">Date: {new Date(item.date).toLocaleDateString()}</p>
-                <p className="text-gray-600">Status: {item.status}</p>
-              </>
-            )}
-            {type === "request" && (
-              <>
-                <h3 className="text-lg font-semibold">
-                  {item.request_name}
-                </h3>
-                <p className="text-gray-600">Quantity: {item.requests?.quantity ?? 0}</p>
-                <p className="text-gray-600">Status: {item.status}</p>
-              </>
-            )}
-          </div>
-        ))}
-      </div>
-    );
-  };
-
-  if (isLoading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
-
   return (
     <div className="bg-[#F5F5F5] min-h-screen flex flex-col items-center justify-center">
       <title>History Admin</title>
       <main className="flex-grow w-full py-10">
         <div className="overflow-hidden mx-auto p-5 px-4 md:px-32">
-          <AdminSidebar />
+          <AdminSidebar/>
           <div className='flex flex-row justify-center gap-8 text-2xl font-bold text-[#0B3B49] mb-4'>
             <div className='flex flex-col items-center gap-1'>
               <h2 onClick={handleOnClickOrder} className='cursor-pointer'>Order</h2>
               <div className={`bg-[#0B3B49] h-1 transition-all ${openedTab == "order" ? "w-10" : "w-4"}`}></div>
             </div>
             <div className='flex flex-col items-center gap-1'>
-              <h2 onClick={handleOnClickRequest} className='cursor-pointer'>Request</h2>
+            <h2 onClick={handleOnClickRequest} className='cursor-pointer'>Request</h2>
               <div className={`bg-[#0B3B49] h-1 transition-all ${openedTab == "request" ? "w-10" : "w-4"}`}></div>
             </div>
           </div>
           <div className={`overflow-x-auto ${openedTab == "order" ? "" : "hidden"}`}>
-            {openedTab === "order" && renderCards(orders, "order")}
-            {openedTab === "request" && renderCards(requests, "request")}
+            <table className="min-w-full leading-normal rounded-lg border-separate border-spacing-y-4">
+              <thead className="rounded-lg">
+                <tr className="bg-[#0B3B49] text-[#FFECD1]">
+                  <th className="px-2 md:px-5 py-5 text-center text-lg font-semibold rounded-l-lg">Nama User</th>
+                  <th className="px-2 md:px-5 py-5 text-center text-lg font-semibold">Produk</th>
+                  <th className="px-2 md:px-5 py-5 text-center text-lg font-semibold">Tanggal</th>
+                  <th className="px-2 md:px-5 py-5 text-center text-lg font-semibold rounded-r-lg">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.keys(groupedOrders).map((userName) => {
+                  const userOrders = groupedOrders[userName];
+                  const concatenatedProducts = userOrders.map(order => order.products.name).join(', ');
+
+                  return (
+                    <React.Fragment key={userName}>
+                      <tr className={`bg-[#FFECD1] transition-opacity duration-200`}>
+                        <td className="px-2 md:px-5 py-5 text-center text-sm">{userName}</td>
+                        <td className="px-2 md:px-5 py-5 text-center text-sm">{concatenatedProducts}</td>
+                        <td className="px-2 md:px-5 py-5 text-center text-sm">{new Date(userOrders[0].date).toLocaleDateString('id')}</td>
+                        <td className="px-2 md:px-5 py-5 text-center text-sm">
+                          <div>
+                            {capitalize(userOrders[0].status)}
+                          </div>
+                        </td>
+                      </tr>
+                    </React.Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className={`overflow-x-auto ${openedTab == "request" ? "" : "hidden"}`}>
+            <table className="min-w-full leading-normal rounded-lg border-separate border-spacing-y-4">
+              <thead className="rounded-lg">
+                <tr className="bg-[#0B3B49] text-[#FFECD1]">
+                  <th className="px-2 md:px-5 py-5 text-center text-lg font-semibold rounded-l-lg">Nama User</th>
+                  <th className="px-2 md:px-5 py-5 text-center text-lg font-semibold">Produk</th>
+                  <th className="px-2 md:px-5 py-5 text-center text-lg font-semibold">Tanggal</th>
+                  <th className="px-2 md:px-5 py-5 text-center text-lg font-semibold rounded-r-lg">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {requests.map((request, index) => (
+                  <tr key={index} className={`bg-[#FFECD1] transition-opacity duration-200`}>
+                    <td className="px-2 md:px-5 py-5 text-center text-sm">{request.user.name}</td>
+                    <td className="px-2 md:px-5 py-5 text-center text-sm">{request.request_name}</td>
+                    <td className="px-2 md:px-5 py-5 text-center text-sm">{new Date(request.date).toLocaleDateString('id')}</td>
+                    <td className="px-2 md:px-5 py-5 text-center text-sm">{request.status === "PAYMENT_PENDING" ? "PAYMENT PENDING" : request.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </main>

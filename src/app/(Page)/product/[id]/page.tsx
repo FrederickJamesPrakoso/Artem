@@ -120,7 +120,7 @@ const ProductDetail = () => {
             <div className="mb-4">
               <span className="font-bold text-[#15616D] mr-4">Ukuran:</span>
               <div className="flex space-x-2">
-                {['S', 'M', 'L', 'XL'].map((size) => (
+                {product.size.map((size) => (
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
@@ -134,19 +134,14 @@ const ProductDetail = () => {
             <div className="mb-4">
               <span className="font-bold">Warna: </span>
               <div className="flex space-x-2 mt-2 mb-2">
-                {[
-                  { label: 'Merah', value: 'red' },
-                  { label: 'Kuning', value: 'yellow' },
-                  { label: 'Hijau', value: 'green' },
-                  { label: 'Biru', value: 'blue' }
-                ].map((color) => (
+                {product.color.map((color) => (
                   <button
-                    key={color.value}
-                    onClick={() => setSelectedColor(color.value)}
-                    className={`w-8 h-8 rounded-full border-2 ${selectedColor === color.value ? 'border-blue-500' : 'border-gray-300'}`}
-                    style={{ backgroundColor: color.value }}
+                    key={color}
+                    onClick={() => setSelectedColor(color)}
+                    className={`w-8 h-8 rounded-full border-2 ${selectedColor === color ? 'border-blue-500' : 'border-gray-300'}`}
+                    style={{ backgroundColor: color }}
                   >
-                    {selectedColor === color.value && <span className="block w-full h-full rounded-full border-4 border-white"></span>}
+                    {selectedColor === color && <span className="block w-full h-full rounded-full border-4 border-white"></span>}
                   </button>
                 ))}
               </div>

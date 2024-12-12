@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Prisma } from "@prisma/client";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app//lib/auth";
 import { db } from "@/app/lib/db";
+import { PrismaClient , Prisma} from "@prisma/client";
+import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
+import { storage } from "@/app/lib/firebase";
 
 async function getUserById(userId: string) {
   try {
@@ -73,7 +75,9 @@ async function editUser(userId: string, newUserData: any) {
   }
 }
 
-export async function PUT(request: NextRequest, { params }: { params: { userId: string } }) {
+const prisma = new PrismaClient();
+
+export async function PUT(req: NextRequest, { params }: { params: { userId: string } }) {
   if (!params.userId) {
     return NextResponse.json({
       code: 400,
@@ -81,48 +85,43 @@ export async function PUT(request: NextRequest, { params }: { params: { userId: 
       message: "Missing user ID in the request URL",
     });
   }
-
-  const session = await getServerSession(authOptions);
-
-  // Check if a valid session exists (user is authenticated)
-  if (!session?.user) {
-    return NextResponse.json({
-      code: 401,
-      error: true,
-      message: "Unauthorized access. Please sign in",
-    });
+  const reqBody = await req.formData();
+  const requestBody = (await reqBody.get("data"))?.toString();
+  const file = await reqBody.get("image");
+  if (!file || !(file instanceof File)) {
+    return NextResponse.json({ status: 400, message: "Invalid file" });
   }
 
   try {
-    const requestBody = await request.json();
-    
+    if (requestBody != null) {
+      const body = JSON.parse(requestBody);
+      const fileName = `profile_pictures/${Date.now()}_${file.name}`;
+      const urlRef = ref(storage, fileName);
+      const uploadFile = await uploadBytes(urlRef, file);
+      const urlUser = await getDownloadURL(uploadFile.ref);
+      const userId = await (params.userId);
 
-    const updatedUser = await editUser(params.userId, requestBody);
+      body.image = urlUser;
 
-    if (updatedUser) {
+      await prisma.user.update({
+        where: { id: userId },
+        data: body,
+      });
+
       return NextResponse.json({
-        data: updatedUser,
         code: 200,
         error: false,
-        message: "User edited successfully",
-      });
-    } else {
-      // Handle case where user wasn't found during update
-      return NextResponse.json({
-        code: 404,
-        error: true,
-        message: "User not found or update failed",
+        message: "Profile picture updated successfully",
+        data: body,
       });
     }
   } catch (error) {
-    console.error("Error updating user:", error);
+    console.error("Error uploading profile picture:", error);
     return NextResponse.json({
       code: 500,
       error: true,
-      message: "Internal server error",
+      message: "Error fetching users",
     });
-  } finally {
-    await db.$disconnect();
   }
 }
 

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import withSession from '@/app/components/WithSession';
+import AdminSidebar from '@/app/components/SideBar';
 import { Chart } from 'react-google-charts';
 
 interface Request {
@@ -57,6 +57,7 @@ const Requests = () => {
       <title>Request Admin</title>
       <main className="flex-grow w-full py-10">
         <div className="shadow-md overflow-hidden mx-auto p-5 px-4 md:px-32">
+          <AdminSidebar/>
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-center mb-4">Request Status Distribution</h2>
             <Chart
@@ -147,4 +148,4 @@ const Requests = () => {
   );
 };
 
-export default withSession(Requests);
+export default Requests;

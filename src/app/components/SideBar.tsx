@@ -10,62 +10,64 @@ const AdminSidebar = () => {
 
   return (
     <div
-      className={`fixed transition-all h-screen top-0 left-0 transform z-10 bg-[#0B3B49] border-r border-[#FFECD1] p-4 flex flex-col space-y-4 ${
+      className={`transition-all  bg-[#0B3B49] border-r border-[#FFECD1] p-4 flex flex-col space-y-4 ${
         isOpen ? "w-40" : "w-16"
       }`}
     >
-      <div className="flex items-center justify-between">
-        <button
-          className="text-[#FFECD1] hover:text-white"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
+      <div className="fixed">
+        <div className="flex mb-4 items-center justify-between">
+          <button
+            className="text-[#FFECD1] hover:text-white"
+            onClick={() => setIsOpen(!isOpen)}
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M4 6h16M4 12h16m-7 6h7"
-            ></path>
-          </svg>
-        </button>
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M4 6h16M4 12h16m-7 6h7"
+              ></path>
+            </svg>
+          </button>
+          {isOpen && (
+            <Link href="/">
+              <span className="self-center text-l font-semibold whitespace-nowrap text-[#FFECD1]">
+                ARTEM
+              </span>
+            </Link>
+          )}
+        </div>
         {isOpen && (
-          <Link href="/">
-            <span className="self-center text-l font-semibold whitespace-nowrap text-[#FFECD1]">
-              ARTEM
-            </span>
-          </Link>
+          <div className="flex flex-col space-y-4">
+            <Link href="/admin">
+              <span className="text-[#FFECD1] text-l hover:text-white">
+                History
+              </span>
+            </Link>
+            <Link href="/admin/order">
+              <span className="text-[#FFECD1] text-l hover:text-white">
+                Order
+              </span>
+            </Link>
+            <Link href="/admin/request">
+              <span className="text-[#FFECD1] text-l hover:text-white">
+                Request
+              </span>
+            </Link>
+            <Link href="/admin/product">
+              <span className="text-[#FFECD1] text-l hover:text-white">
+                Product
+              </span>
+            </Link>
+          </div>
         )}
       </div>
-      {isOpen && (
-        <div className="flex flex-col space-y-4">
-          <Link href="/admin">
-            <span className="text-[#FFECD1] text-l hover:text-white">
-              History
-            </span>
-          </Link>
-          <Link href="/admin/order">
-            <span className="text-[#FFECD1] text-l hover:text-white">
-              Order
-            </span>
-          </Link>
-          <Link href="/admin/request">
-            <span className="text-[#FFECD1] text-l hover:text-white">
-              Request
-            </span>
-          </Link>
-          <Link href="/admin/product">
-            <span className="text-[#FFECD1] text-l hover:text-white">
-              Product
-            </span>
-          </Link>
-        </div>
-      )}
     </div>
   );
 };

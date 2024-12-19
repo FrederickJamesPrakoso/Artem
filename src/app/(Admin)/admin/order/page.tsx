@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { capitalize } from '@/utils/capitalize';
 import AdminSidebar from '@/app/components/SideBar';
 import { Chart } from 'react-google-charts';
+import withSession from '@/app/components/WithSession';
 
 interface Order {
   id: string;
@@ -86,7 +87,6 @@ const Orders = () => {
       <title>Order Admin</title>
       <main className="flex-grow w-full py-10 px-2 md:px-10 lg:px-32">
         <div className="shadow-md overflow-hidden mx-auto p-5">
-          <AdminSidebar/>
           {/* Sidebar and table code goes here */}
           <Chart
             chartType="PieChart"
@@ -196,4 +196,4 @@ const Orders = () => {
   );
 };
 
-export default Orders;
+export default withSession(Orders);

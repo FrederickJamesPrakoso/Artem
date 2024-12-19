@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Popup from "@/app/components/Popup";
 import AdminSidebar from "@/app/components/SideBar";
+import withSession from "@/app/components/WithSession";
 
 interface Product {
   id: string;
@@ -277,7 +278,6 @@ const Products = () => {
       <title>Product Admin</title>
       <main className="flex-grow w-full py-10 px-2 md:px-10 lg:px-32">
         <div className="shadow-md overflow-hidden mx-auto p-5">
-          <AdminSidebar/>
 
           <div className={`overflow-x-auto`}>
             <table className="min-w-full leading-normal rounded-lg border-separate border-spacing-y-4">
@@ -804,4 +804,4 @@ const Products = () => {
   );
 };
 
-export default Products;
+export default withSession(Products);

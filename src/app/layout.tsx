@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "./components/NavBar";
 import Providers from "./components/Providers";
+import MainLayout from "./components/MainLayout";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -20,8 +20,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <Providers>
-          <Navbar />
-          <main>{children}</main>
+          <MainLayout>
+            {children}
+          </MainLayout>
         </Providers>
       </body>
     </html>

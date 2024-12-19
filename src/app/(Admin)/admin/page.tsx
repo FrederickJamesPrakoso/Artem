@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { capitalize } from '@mui/material';
 import AdminSidebar from '@/app/components/SideBar';
+import ProfitChart from '@/app/components/ProfitChart';
+import withSession from '@/app/components/WithSession';
 
 interface Order {
   id: string;
@@ -81,8 +83,9 @@ const History = () => {
     <div className="bg-[#F5F5F5] min-h-screen flex flex-col items-center justify-center">
       <title>History Admin</title>
       <main className="flex-grow w-full py-10">
+
         <div className="overflow-hidden mx-auto p-5 px-4 md:px-32">
-          <AdminSidebar/>
+        <ProfitChart/>
           <div className='flex flex-row justify-center gap-8 text-2xl font-bold text-[#0B3B49] mb-4'>
             <div className='flex flex-col items-center gap-1'>
               <h2 onClick={handleOnClickOrder} className='cursor-pointer'>Order</h2>
@@ -155,4 +158,4 @@ const History = () => {
   );
 };
 
-export default History;
+export default withSession(History);
